@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To my love❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #ffb6c1, #ff69b4, #ffc0cb, #ff91a4);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+    text-align: center;
+    position: relative;
+    height: 100vh;
+  }
+
+  @keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    margin-top: 50px;
+    text-shadow: 0 0 15px #fff, 0 0 30px #ff69b4;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {text-shadow: 0 0 10px #fff, 0 0 25px #ff69b4;}
+    50% {text-shadow: 0 0 20px #fff, 0 0 40px #ff1493;}
+  }
+
+  .letter {
+    max-width: 650px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 3s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  p {
+    font-size: 1.2em;
+    line-height: 1.7em;
+    margin: 15px 0;
+  }
+
+  .typewriter p {
+    overflow: hidden;
+    border-right: 3px solid #fff;
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: 0.05em;
+    animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from {width: 0;}
+    to {width: 100%;}
+  }
+
+  @keyframes blink-caret {
+    from, to {border-color: transparent;}
+    50% {border-color: white;}
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 14px 30px;
+    background-color: #fff;
+    border: none;
+    color: #ff69b4;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  button:hover {
+    background-color: #ffe4e1;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  }
+
+  .heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: floatUp 5s ease-in infinite;
+    opacity: 0.8;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(1) rotate(45deg); opacity: 1;}
+    100% {transform: translateY(-800px) scale(0.6) rotate(45deg); opacity: 0;}
+  }
+
+  .hiddenMessage {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #fff;
+    animation: fadeInText 2s ease;
+  }
+
+  @keyframes fadeInText {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkleUp 4s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes sparkleUp {
+    0% {transform: translateY(0) scale(1); opacity: 0.7;}
+    100% {transform: translateY(-800px) scale(0.5); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+  <h1>Happy Birthday, Bea 🎂💖</h1>
+  <div class="letter">
+    <div class="typewriter">
+      <p>To Bea,</p>
+    </div>
+    <p>
+        I love you super much.
+    </p>
+    <p>
+        I hope you achieve all your hope and dreams, I know you are capable of great things.
+    </p>
+    <p>
+        “In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.” — Maya Angelou
+      
+    </p>
+    <button onclick="revealMessage()">Surprise 💌!</button>
+    <div class="hiddenMessage" id="hiddenMessage">
+      <p>I will love you forever and always 💞</p>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const body = document.body;
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heart.style.background = `hsl(${Math.random()*20 + 340}, 80%, 60%)`;
+      body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // Sparkles
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+      sparkle.style.background = `hsl(${Math.random()*60 + 300}, 100%, 90%)`;
+      body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 4000);
+    }
+    setInterval(createSparkle, 200);
+
+    // Reveal message interaction with confetti hearts
+    function revealMessage() {
+      const msg = document.getElementById('hiddenMessage');
+      msg.style.display = 'block';
+
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 150);
+      }
+    }
+  </script>
+</body>
+</html>
